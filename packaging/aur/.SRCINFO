@@ -1,0 +1,24 @@
+pkgbase = linmacro
+	pkgdesc = Macro & auto-clicker automation for Linux — record and replay mouse/keyboard macros with triggers
+	pkgver = 2.1.0
+	pkgrel = 1
+	url = https://github.com/Zhongye1/LinMacro
+	install = linmacro.install
+	arch = any
+	license = MIT
+	makedepends = python-build
+	makedepends = python-installer
+	makedepends = python-hatchling
+	depends = python>=3.10
+	depends = pyside6
+	depends = python-pynput
+	depends = python-evdev
+	depends = libxkbcommon
+	depends = libxcb
+	depends = fontconfig
+	depends = dbus
+	optdepends = sudo: post-install hint about the input group
+	source = linmacro-2.1.0.tar.gz::https://github.com/Zhongye1/LinMacro/archive/refs/tags/v2.1.0.tar.gz
+	sha256sums = 07c106d1ed89c00c06a66e7d9cd7fbed93f495e42a41ccd07a593f9c8ed628b5
+
+pkgname = linmacro

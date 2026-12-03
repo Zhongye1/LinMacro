@@ -1,0 +1,53 @@
+# Maintainer: Zhongye <2760913192@qq.com>
+# Contributor: YatoVoid (upstream Macro Tool)
+pkgname=linmacro
+pkgver=2.1.0
+pkgrel=1
+pkgdesc="Macro & auto-clicker automation for Linux — record and replay mouse/keyboard macros with triggers"
+arch=('any')
+url="https://github.com/Zhongye1/LinMacro"
+license=('MIT')
+depends=(
+    'python>=3.10'
+    'pyside6'
+    'python-pynput'
+    'python-evdev'
+    'libxkbcommon'
+    'libxcb'
+    'fontconfig'
+    'dbus'
+)
+makedepends=(
+    'python-build'
+    'python-installer'
+    'python-hatchling'
+)
+optdepends=('sudo: post-install hint about the input group')
+install=linmacro.install
+source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz")
+sha256sums=('07c106d1ed89c00c06a66e7d9cd7fbed93f495e42a41ccd07a593f9c8ed628b5')
+
+build() {
+    cd "LinMacro-$pkgver"
+    python -m build --wheel --no-isolation  # system python-build (makedepends)
+}
+
+package() {
+    cd "$pkgname-$pkgver"
+    python -m installer --destdir="$pkgdir" dist/*.whl
+
+    # udev rule so the logged-in user can use /dev/uinput without a reboot
+    install -Dm644 packaging/linux/60-linmacro.rules "$pkgdir/usr/lib/udev/rules.d/60-linmacro.rules"
+    # load the uinput module at boot
+    install -Dm644 packaging/linux/linmacro.conf "$pkgdir/usr/lib/modules-load.d/linmacro.conf"
+
+    for s in 16 32 48 64 128 256 512; do
+        install -Dm644 "packaging/icons/$s.png" \
+            "$pkgdir/usr/share/icons/hicolor/${s}x${s}/apps/io.github.linmacro.LinMacro.png"
+    done
+    install -Dm644 packaging/linux/io.github.linmacro.LinMacro.desktop \
+        "$pkgdir/usr/share/applications/io.github.linmacro.LinMacro.desktop"
+    install -Dm644 packaging/linux/io.github.linmacro.LinMacro.metainfo.xml \
+        "$pkgdir/usr/share/metainfo/io.github.linmacro.LinMacro.metainfo.xml"
+    install -Dm644 LICENSE "$pkgdir/usr/share/licenses/$pkgname/LICENSE"
+}

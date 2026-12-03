@@ -105,7 +105,14 @@ class PynputBackend(Backend):
     def _move(self, x, y):
         self.mouse.position = (x, y)
         if sys.platform == "darwin":
-            # A click posted right after a move can still land on the old spot.
+            # A click posted right after a move can still land on the old
+            # spot; wait until macOS reports the cursor there, then settle.
+            deadline = time.monotonic() + 0.3
+            while time.monotonic() < deadline:
+                px, py = self.mouse.position
+                if abs(px - x) <= 1 and abs(py - y) <= 1:
+                    break
+                time.sleep(0.005)
             time.sleep(0.015)
 
     def _button(self, button, down):

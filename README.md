@@ -189,8 +189,13 @@ Data lives under `~/.config/LinMacro/LinMacro/`:
 
 ### Limits
 
-- Linux is the target platform; Windows/macOS paths are inherited from
-  upstream and untested here.
+- Linux is the target platform. Windows and macOS packages are built and
+  published, but **experimental**: they use the pynput backend inherited from
+  upstream (Win32 `SendInput` / macOS CGEvent) and the fork's newer features
+  (triggers, macro library, tray) are untested there. Known platform notes:
+  Windows needs admin rights to click into admin apps; macOS needs
+  Accessibility + Input Monitoring granted on first launch, and its point
+  picker can't show live pixels.
 - On Wayland, typing uses the US keyboard layout (no accented letters/emoji).
 - No window matching, screen capture, image recognition or OCR.
 - Triggers are read from evdev without grabbing devices, so a hotkey also
@@ -362,7 +367,11 @@ linmacro-cli check farm.json
 
 ### 限制
 
-- Linux 是目标平台；Windows/macOS 代码路径继承自上游，未经测试。
+- Linux 是目标平台。Windows 和 macOS 安装包会构建并发布，但属于**实验性**：
+  它们使用继承自上游的 pynput 后端（Win32 `SendInput` / macOS CGEvent），
+  本分支新增的功能（触发器、宏库、托盘）在那些平台上未经测试。已知平台
+  差异：Windows 需要管理员权限才能操作管理员应用；macOS 首次启动需授予
+  辅助功能与输入监控权限，且取点器无法显示实时像素。
 - Wayland 下打字使用美式键盘布局（不支持重音字母与 emoji）。
 - 没有窗口匹配、截屏、图像识别或 OCR。
 - 触发键从 evdev 读取且不抢占设备，热键同时会到达焦点应用。

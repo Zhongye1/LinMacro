@@ -122,18 +122,20 @@ def test_listener_and_recorder_roundtrip(target, backend):
     from macrotool.core.model import Macro
     from macrotool.core.recorder import Recorder
 
-    rec = Recorder(record_moves=False, ignore_combos=[keys.parse_combo("f8")])
+    # CI runners' X keymaps sometimes turn a bare F8 into AltGr+F8 (alt+f8);
+    # ignore both spellings so the recorder strips the start/stop presses.
+    rec = Recorder(record_moves=False, ignore_combos=[keys.parse_combo("f8"), ("alt", "f8")])
     got = []
     listener = backend.listener(lambda ev: (got.append(ev), rec.add(ev)))
     listener.start()
     try:
         time.sleep(0.3)
-        xdo("key", "F8")
+        xdo("key", "--clearmodifiers", "F8")
         xdo("mousemove", 321, 234, "click", 1)
         time.sleep(0.2)
         xdo("type", "--delay", "40", "hi")
-        xdo("key", "ctrl+a")
-        xdo("key", "F8")
+        xdo("key", "--clearmodifiers", "ctrl+a")
+        xdo("key", "--clearmodifiers", "F8")
         time.sleep(0.4)
         steps = rec.finish(time.monotonic())
     finally:
@@ -185,7 +187,12 @@ def test_stop_hotkey_ends_endless_cli_run(target, tmp_path):
         [sys.executable, "-m", "macrotool.cli", "play", str(path)], env=ENV, stderr=subprocess.PIPE, text=True
     )
     time.sleep(1.5)
-    xdo("key", "F10")
-    out = p.communicate(timeout=10)[1]
+    xdo("key", "--clearmodifiers", "F10")
+    try:
+        out = p.communicate(timeout=10)[1]
+    except subprocess.TimeoutExpired:
+        p.terminate()
+        out = p.communicate(timeout=5)[1]
+        pytest.fail(f"playback did not stop on F10; stderr:\n{out}")
     assert p.returncode == 0
     assert out.strip().splitlines()[-1].startswith("stopped:")

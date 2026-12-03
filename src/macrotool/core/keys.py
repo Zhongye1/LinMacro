@@ -22,6 +22,8 @@ MODIFIER_OF = {
     "super_r": "super",
 }
 
+ALT_KEYS = frozenset({"alt", "alt_r", "alt_gr"})
+
 NAMED = (
     [
         "enter",
@@ -262,10 +264,20 @@ class ComboMatcher:
         if repeat or key in MODIFIER_OF:
             return None
         mods = {MODIFIER_OF[k] for k in self.held if k in MODIFIER_OF}
+        fallback = None
         for combo, value in self.combos.items():
-            if combo[-1] == key and set(combo[:-1]) == mods:
+            if combo[-1] != key:
+                continue
+            wanted = set(combo[:-1])
+            if wanted == mods:
                 return value
-        return None
+            # A stuck Alt (or an X keymap that folds AltGr into plain keys)
+            # adds a spurious "alt" modifier: a bare F10 arrives as alt+f10.
+            # Only use this when no exact combo matched, so a real Alt+F10
+            # binding still wins over the bare F10 one.
+            if fallback is None and mods - wanted == {"alt"} and self.held & ALT_KEYS:
+                fallback = value
+        return fallback
 
     def release(self, key: str):
         self.held.discard(key)
