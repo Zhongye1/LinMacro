@@ -1,0 +1,11 @@
+[Desktop Entry]
+Type=Application
+Name=LinMacro
+GenericName=Macro recorder and auto clicker
+Comment=Record and replay mouse and keyboard macros, with triggers
+Exec=linmacro %f
+Icon=io.github.linmacro.LinMacro
+Terminal=false
+Categories=Utility;
+Keywords=macro;auto clicker;autoclicker;automation;trigger;record;replay;keyboard;mouse;
+StartupWMClass=linmacro

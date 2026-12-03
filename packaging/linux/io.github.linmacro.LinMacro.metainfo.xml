@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<component type="desktop-application">
+  <id>io.github.linmacro.LinMacro</id>
+  <name>LinMacro</name>
+  <summary>Record and replay mouse and keyboard macros, with triggers</summary>
+  <metadata_license>CC0-1.0</metadata_license>
+  <project_license>MIT</project_license>
+  <developer id="io.github.yatovoid">
+    <name>Macro Tool contributors</name>
+  </developer>
+  <description>
+    <p>An auto clicker and macro recorder with Quickinput-style triggers, macro groups
+       and extended actions. Derived from Macro Tool by YatoVoid.</p>
+    <ul>
+      <li>Record mouse and keyboard input once, then replay it as many times as you need</li>
+      <li>Bind a macro to a key: press, release, toggle or hold</li>
+      <li>Keep macros in groups and run them with daily time windows</li>
+      <li>Use loops, conditions, variables and "Run macro" steps</li>
+      <li>Pick click points on a frozen screenshot with a magnifier</li>
+    </ul>
+  </description>
+  <launchable type="desktop-id">io.github.linmacro.LinMacro.desktop</launchable>
+  <url type="homepage">https://github.com/YatoVoid/Macro-Tool</url>
+  <releases>
+    <release version="2.1.0" date="2026-12-03"/>
+  </releases>
+</component>
