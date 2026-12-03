@@ -2,26 +2,37 @@
 <component type="desktop-application">
   <id>io.github.linmacro.LinMacro</id>
   <name>LinMacro</name>
-  <summary>Record and replay mouse and keyboard macros, with triggers</summary>
+  <summary>Macro &amp; auto-clicker automation for Linux</summary>
   <metadata_license>CC0-1.0</metadata_license>
   <project_license>MIT</project_license>
-  <developer id="io.github.yatovoid">
-    <name>Macro Tool contributors</name>
+  <developer id="io.github.linmacro">
+    <name>LinMacro contributors</name>
   </developer>
   <description>
-    <p>An auto clicker and macro recorder with Quickinput-style triggers, macro groups
-       and extended actions. Derived from Macro Tool by YatoVoid.</p>
+    <p>Record and replay mouse and keyboard macros, run an auto clicker, and
+       fire either one from global triggers. Built for Linux first — X11 and
+       Wayland, including KDE Plasma and GNOME. Derived from Macro Tool by
+       YatoVoid.</p>
     <ul>
       <li>Record mouse and keyboard input once, then replay it as many times as you need</li>
-      <li>Bind a macro to a key: press, release, toggle or hold</li>
-      <li>Keep macros in groups and run them with daily time windows</li>
+      <li>Bind a macro to a key, shortcut or mouse button: press, release, toggle or hold</li>
       <li>Use loops, conditions, variables and "Run macro" steps</li>
+      <li>Several clicker profiles with their own trigger keys</li>
       <li>Pick click points on a frozen screenshot with a magnifier</li>
+      <li>Works on Wayland via uinput and evdev, like Steam Input</li>
     </ul>
   </description>
   <launchable type="desktop-id">io.github.linmacro.LinMacro.desktop</launchable>
-  <url type="homepage">https://github.com/YatoVoid/Macro-Tool</url>
+  <url type="homepage">https://github.com/Zhongye1/LinMacro</url>
+  <url type="bugtracker">https://github.com/Zhongye1/LinMacro/issues</url>
   <releases>
-    <release version="2.1.0" date="2026-12-03"/>
+    <release version="2.1.0" date="2026-12-03">
+      <description>
+        <p>First LinMacro release: bilingual UI (English/Chinese), macro
+        triggers on their own tab, mouse-button triggers, and a flat macro
+        library.</p>
+      </description>
+    </release>
   </releases>
+  <content_rating type="oars-1.1"/>
 </component>
