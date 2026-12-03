@@ -186,7 +186,13 @@ jobs:
           mkdir -p out dmg
           cp -R "dist/LinMacro.app" dmg/
           ln -s /Applications dmg/Applications
-          hdiutil create -volname "LinMacro" -srcfolder dmg -ov -format UDZO out/LinMacro-macos-${{ matrix.arch }}.dmg
+          # hdiutil occasionally reports "Resource busy" on busy runners; retry.
+          for i in 1 2 3; do
+            hdiutil create -volname "LinMacro" -srcfolder dmg -ov -format UDZO out/LinMacro-macos-${{ matrix.arch }}.dmg && break
+            echo "hdiutil attempt $i failed; retrying in 15 s"
+            sleep 15
+          done
+          test -f out/LinMacro-macos-${{ matrix.arch }}.dmg
       - uses: actions/upload-artifact@v4
         with:
           name: macos-${{ matrix.arch }}
